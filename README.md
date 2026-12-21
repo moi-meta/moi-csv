@@ -1,6 +1,8 @@
 # moi-csv
 
-Stream delimited records between a measurement log and a spreadsheet. Install with `moi add moi-csv@0.1.0` using [moi 0.84.0](https://github.com/moi-meta/moi). MIT licensed.
+Use [moi-csv 0.2.0](https://github.com/moi-meta/moi-csv/tree/v0.2.0) with [moi 0.85](https://github.com/moi-meta/moi/blob/v0.85.0/docs/sdk-upgrades.md). The catalog also admits 1.0.0-rc.1, 1.0.0-rc.2 and stable 1.0.x. For an older SDK, keep [0.1.0](https://github.com/moi-meta/moi-csv/tree/v0.1.0) and its original pins.
+
+Stream delimited records between a measurement log and a spreadsheet. Install with `moi add moi-csv@0.2.0` using [moi 0.85.0](https://github.com/moi-meta/moi). MIT licensed.
 
 ```scheme
 (import moi-csv:csv)
