@@ -1,0 +1,23 @@
+(import
+  moi
+  (open moi/test)
+  moi-csv:csv)
+
+(def total 20000)
+(def p (open-output-string))
+(do ([i 0 (+ i 1)]) ((= i total))
+  (csv/write-row! p (list "تهران" (number->string i) "a,\"b\"")))
+(def next (csv/reader (open-string-input-port (get-output-string p))))
+(let loop [i 0]
+  (let [row (next)]
+    (if (eof-object? row) (expect (= i total))
+        (begin
+          (unless (equal? row (list "تهران" (number->string i) "a,\"b\"")) (error 'csv "bad row" i))
+          (loop (+ i 1))))))
+(csv/write-safe-row! p '("=1"))
+(expect (get-output-string p) => "\"'=1\"\r\n")
+(moi/log-line "PASS package probe")
+(defevent update [model event]
+  (on :tap [x y] => (+ model 1))
+  (else => model))
+(moi/run 0 update (fn [model] (moi/clear #x202629)))

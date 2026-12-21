@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "libraries": {
+    "moi-csv": {
+      "reader": {
+        "summary": "Read one CSV record per call from a text or strict UTF-8 binary input port. Defaults are comma, 1 Mi characters per field, 4096 columns and 4 Mi characters per record. The caller owns the port.",
+        "returns": "A thunk returning a list of strings or EOF. A malformed record, limit or cancellation raises a CSV condition.",
+        "example": "(@ (open-string-input-port \"Volts,3.3\\n\"))",
+        "signatures": [
+          [
+            "input"
+          ],
+          [
+            "input",
+            "delimiter"
+          ],
+          [
+            "input",
+            "delimiter",
+            "cancelled?"
+          ],
+          [
+            "input",
+            "delimiter",
+            "cancelled?",
+            "field-limit",
+            "column-limit",
+            "record-limit"
+          ]
+        ]
+      },
+      "write-row!": {
+        "summary": "Write one nonempty list of strings with CRLF and minimal quoting. A binary port receives UTF-8. Leaves the port open.",
+        "returns": "Unspecified.",
+        "example": "(@ out '(\"Meter\" \"2.5\"))",
+        "signatures": [
+          [
+            "output",
+            "cells"
+          ],
+          [
+            "output",
+            "cells",
+            "delimiter"
+          ]
+        ]
+      },
+      "write-safe-row!": {
+        "summary": "Quote all cells and prefix possible spreadsheet formulas with an apostrophe. This changes negative numbers and other risky text. Use write-row! for lossless exchange.",
+        "returns": "Unspecified.",
+        "example": "(@ out '(\"=1+1\" \"text\"))",
+        "signatures": [
+          [
+            "output",
+            "cells"
+          ],
+          [
+            "output",
+            "cells",
+            "delimiter"
+          ]
+        ]
+      },
+      "csv-error?": {
+        "summary": "Identify CSV parsing, limit or cancellation conditions.",
+        "returns": "Boolean.",
+        "example": "(@ problem)",
+        "signatures": [
+          [
+            "condition"
+          ]
+        ]
+      },
+      "row-number": {
+        "summary": "Get the logical record of a CSV condition. Quoted newlines stay in their record.",
+        "returns": "One-based record number.",
+        "example": "(@ problem)",
+        "signatures": [
+          [
+            "condition"
+          ]
+        ]
+      },
+      "column-number": {
+        "summary": "Get the field of a CSV condition, independent of byte length.",
+        "returns": "One-based field number.",
+        "example": "(@ problem)",
+        "signatures": [
+          [
+            "condition"
+          ]
+        ]
+      },
+      "cancelled?": {
+        "summary": "Distinguish a cancellation from malformed input on a CSV condition.",
+        "returns": "Boolean.",
+        "example": "(@ problem)",
+        "signatures": [
+          [
+            "condition"
+          ]
+        ]
+      }
+    }
+  }
+}
