@@ -2,9 +2,9 @@
 
 Streaming CSV for moi with strict UTF-8, bounded records, cancellation and spreadsheet-aware export.
 
-**0.3.0** for moi 1.1 · [API reference](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-csv@0.3.0) · [For moi 1.0.x](https://github.com/moi-meta/moi-csv/tree/v0.2.0)
+**0.4.0** for moi 2.0.0-beta.1 · [API reference](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0) · [Registry](https://moi-meta.github.io/moi-registry/?package=moi-csv@0.4.0) · [For moi 1.1](https://github.com/moi-meta/moi-csv/tree/v0.3.0)
 
-Stream delimited records between a measurement log and a spreadsheet. Install with `moi add moi-csv@0.3.0` using [moi 1.1.0](https://github.com/moi-meta/moi). MIT licensed.
+Stream delimited records between a measurement log and a spreadsheet. Install with `moi add moi-csv@0.4.0` using [moi 2.0.0-beta.1](https://github.com/moi-meta/moi). MIT licensed.
 
 ```scheme
 (import moi-csv:csv)
@@ -49,10 +49,10 @@ Select a call for its parameters, return value, examples and source. For local h
 
 | Call | Purpose |
 | --- | --- |
-| [`(csv/cancelled? condition)`](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0/cancelled%3F) | Distinguish a cancellation from malformed input on a CSV condition. |
-| [`(csv/column-number condition)`](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0/column-number) | Get the field of a CSV condition, independent of byte length. |
-| [`(csv/csv-error? condition)`](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0/csv-error%3F) | Identify CSV parsing, limit or cancellation conditions. |
-| [`(csv/reader input)`<br>`(csv/reader input delimiter)`<br>`(csv/reader input delimiter cancelled?)`<br>`(csv/reader input delimiter cancelled? field-limit column-limit record-limit)`](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0/reader) | Read one CSV record per call from a text or strict UTF-8 binary input port. Defaults are comma, 1 Mi characters per field, 4096 columns and 4 Mi characters per record. The caller owns the port. |
-| [`(csv/row-number condition)`](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0/row-number) | Get the logical record of a CSV condition. Quoted newlines stay in their record. |
-| [`(csv/write-row! output cells)`<br>`(csv/write-row! output cells delimiter)`](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0/write-row!) | Write one nonempty list of strings with CRLF and minimal quoting. A binary port receives UTF-8. Leaves the port open. |
-| [`(csv/write-safe-row! output cells)`<br>`(csv/write-safe-row! output cells delimiter)`](https://moi-meta.github.io/moi/v1.1.0/#moi-csv@0.3.0/write-safe-row!) | Quote all cells and prefix possible spreadsheet formulas with an apostrophe. This changes negative numbers and other risky text. Use write-row! for lossless exchange. |
+| [`(csv/cancelled? condition)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0/cancelled%3F) | Distinguish a cancellation from malformed input on a CSV condition. |
+| [`(csv/column-number condition)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0/column-number) | Get the field of a CSV condition, independent of byte length. |
+| [`(csv/csv-error? condition)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0/csv-error%3F) | Identify CSV parsing, limit or cancellation conditions. |
+| [`(csv/reader input)`<br>`(csv/reader input delimiter)`<br>`(csv/reader input delimiter cancelled?)`<br>`(csv/reader input delimiter cancelled? field-limit column-limit record-limit)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0/reader) | Read one CSV record per call from a text or strict UTF-8 binary input port. Defaults are comma, 1 Mi characters per field, 4096 columns and 4 Mi characters per record. The caller owns the port. |
+| [`(csv/row-number condition)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0/row-number) | Get the logical record of a CSV condition. Quoted newlines stay in their record. |
+| [`(csv/write-row! output cells)`<br>`(csv/write-row! output cells delimiter)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0/write-row!) | Write one nonempty list of strings with CRLF and minimal quoting. A binary port receives UTF-8. Leaves the port open. |
+| [`(csv/write-safe-row! output cells)`<br>`(csv/write-safe-row! output cells delimiter)`](https://moi-meta.github.io/moi/v2.0.0-beta.1/#moi-csv@0.4.0/write-safe-row!) | Quote all cells and prefix possible spreadsheet formulas with an apostrophe. This changes negative numbers and other risky text. Use write-row! for lossless exchange. |
