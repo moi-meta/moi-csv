@@ -1,5 +1,5 @@
 {
-  "schema": 1,
+  "schema": 2,
   "libraries": {
     "moi-csv": {
       "reader": {
@@ -27,7 +27,45 @@
             "column-limit",
             "record-limit"
           ]
-        ]
+        ],
+        "parameters": {
+          "input": {
+            "type": "input port",
+            "description": "Text or UTF-8 binary input owned by the caller."
+          },
+          "delimiter": {
+            "type": "character",
+            "description": "Field separator.",
+            "default": "comma"
+          },
+          "cancelled?": {
+            "type": "procedure",
+            "description": "Return true to stop between processing steps.",
+            "default": "never cancel"
+          },
+          "field-limit": {
+            "type": "integer",
+            "description": "Maximum characters in a field.",
+            "default": "1048576"
+          },
+          "column-limit": {
+            "type": "integer",
+            "description": "Maximum fields in a row.",
+            "default": "4096"
+          },
+          "record-limit": {
+            "type": "integer",
+            "description": "Maximum characters in a record.",
+            "default": "4194304"
+          }
+        },
+        "related": [
+          "csv-error?",
+          "row-number",
+          "column-number"
+        ],
+        "lifecycle": "Close the input port on success, cancellation and failure.",
+        "since": "0.1.0"
       },
       "write-row!": {
         "summary": "Write one nonempty list of strings with CRLF and minimal quoting. A binary port receives UTF-8. Leaves the port open.",
@@ -43,7 +81,23 @@
             "cells",
             "delimiter"
           ]
-        ]
+        ],
+        "parameters": {
+          "output": {
+            "type": "port",
+            "description": "Destination owned by the caller."
+          },
+          "cells": {
+            "type": "list",
+            "description": "One nonempty row of strings."
+          },
+          "delimiter": {
+            "type": "character",
+            "description": "Field separator.",
+            "default": "comma"
+          }
+        },
+        "since": "0.1.0"
       },
       "write-safe-row!": {
         "summary": "Quote all cells and prefix possible spreadsheet formulas with an apostrophe. This changes negative numbers and other risky text. Use write-row! for lossless exchange.",
@@ -59,7 +113,23 @@
             "cells",
             "delimiter"
           ]
-        ]
+        ],
+        "parameters": {
+          "output": {
+            "type": "port",
+            "description": "Destination owned by the caller."
+          },
+          "cells": {
+            "type": "list",
+            "description": "One nonempty row of strings."
+          },
+          "delimiter": {
+            "type": "character",
+            "description": "Field separator.",
+            "default": "comma"
+          }
+        },
+        "since": "0.1.0"
       },
       "csv-error?": {
         "summary": "Identify CSV parsing, limit or cancellation conditions.",
@@ -69,7 +139,14 @@
           [
             "condition"
           ]
-        ]
+        ],
+        "parameters": {
+          "condition": {
+            "type": "condition",
+            "description": "Condition to inspect."
+          }
+        },
+        "since": "0.1.0"
       },
       "row-number": {
         "summary": "Get the logical record of a CSV condition. Quoted newlines stay in their record.",
@@ -79,7 +156,14 @@
           [
             "condition"
           ]
-        ]
+        ],
+        "parameters": {
+          "condition": {
+            "type": "condition",
+            "description": "Condition to inspect."
+          }
+        },
+        "since": "0.1.0"
       },
       "column-number": {
         "summary": "Get the field of a CSV condition, independent of byte length.",
@@ -89,7 +173,14 @@
           [
             "condition"
           ]
-        ]
+        ],
+        "parameters": {
+          "condition": {
+            "type": "condition",
+            "description": "Condition to inspect."
+          }
+        },
+        "since": "0.1.0"
       },
       "cancelled?": {
         "summary": "Distinguish a cancellation from malformed input on a CSV condition.",
@@ -99,7 +190,14 @@
           [
             "condition"
           ]
-        ]
+        ],
+        "parameters": {
+          "condition": {
+            "type": "condition",
+            "description": "Condition to inspect."
+          }
+        },
+        "since": "0.1.0"
       }
     }
   }
